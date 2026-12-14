@@ -1,26 +1,115 @@
-# Slopes, torsion and secret sharing
+# The price of a hidden permutation is a detour
 
-**Reading notes on the sketch of OpenAI's manuscript on the extended Riemann hypothesis.**
+**Notes on the "reflection" step of OpenAI's manuscript on the extended Riemann hypothesis,
+read with standard representation theory and the recent literature on the asymptotic spectrum of tensors.**
 
 On 12 December 2026 OpenAI released a manuscript, with a Lean formalization, claiming a proof of the
-Riemann hypothesis for all Dedekind zeta functions. Its introduction explains the idea on a toy model:
-a Stepanov–Bombieri argument transplanted from curves over finite fields to the integers.
+Riemann hypothesis for all Dedekind zeta functions. Half of that proof is a lower bound whose engine is
+a "reflection by a controlled permutation": revealing a permuted copy of a word costs as much as if the
+copy sat at a mirror image.
 
-These notes rewrite that introductory sketch in a language many people already know:
-**maps between lattices, their torsion, and slopes**. The rewrite is exact at the level of the
-examples in the introduction, and every numerical claim below is reproduced by a short script.
+The main point of these notes: **in its simplest configuration that gain is a detour.** A wire from the
+data to the output is forced through the site that holds the permutation. In characteristic zero this
+follows in a few lines from Schur–Weyl duality, for every spectral point. In characteristic 2, for a
+binary alphabet, it follows from a 2026 theorem of Alman, Li and Pratt together with a count of tilting
+modules. Every numerical claim is reproduced by a short script.
 
 ## What this is, and what it is not
 
-- **It is** a reader's guide to the *sketch* (the introduction and outline), with a dictionary,
-  three exact rewrites, and a few small observations.
+- **It is** one elementary observation about one step of the lower bound, an account of which existing
+  theorems cover it, and some secondary reading notes on the introductory sketch.
 - **It is not** a proof of anything about the Riemann hypothesis, and it does not shorten the manuscript.
 - **It does not** assess whether the manuscript is correct. The manuscripts have had no traditional
   peer review. Everything quoted from them is "as stated there".
-- **It stops** where the real difficulty starts: obtaining multiplicity `m` at the counted primes
-  without losing injectivity. That is the content of the tensor construction, not translated here.
-- Statements are labelled **exact** (checked by a script), **from the manuscripts** (not re-verified),
-  **reading** (an interpretation), or **open**.
+- **It covers** one data site, one control site and one output site. The manuscript works with labels
+  shared over sets of sites, and with a general alphabet in its own characteristic.
+- We do not know whether the observation is already known to specialists. It is elementary once stated.
+- Statements are labelled **exact** (checked by a script), **from the literature** or **from the
+  manuscripts** (not re-verified), **reading** (an interpretation), or **open**.
+
+## Main observation
+
+Three sites: $K$ holds a word $Y\in[q]^n$, $S$ holds a permutation $\pi\in S_n$, and $V$ holds $\pi Y$:
+
+$$T_n=\sum_{\pi\in S_n}\ \sum_{Y\in[q]^n} e_Y\otimes e_\pi\otimes e_{\pi Y}.$$
+
+A *spectral point* $F$ (Strassen) is monotone under local linear maps, multiplicative on tensor products
+and additive on direct sums. A wire of dimension $D$ between two sites has $F=D^{d}$, and $d$ is the
+*distance* between the sites for $F$. The manuscripts call $\log F$, suitably scaled, a *price*.
+
+**Proposition (characteristic 0, or characteristic larger than $n$).** For every spectral point $F$ on
+the three sites,
+
+$$\log F(T_n)=\big(d(S,K)+d(S,V)\big)\,n\log q+O(\log n).$$
+
+*Proof.* $T_n$ is the structure tensor of the action of the group algebra of $S_n$ on $(k^q)^{\otimes n}$.
+By Wedderburn's theorem and Schur–Weyl duality it is, up to invertible maps on each leg and a zero part,
+
+$$T_n\ \cong\ \bigoplus_{\lambda\vdash n,\ \le q\text{ rows}}\langle d_\lambda,d_\lambda,m_\lambda\rangle ,$$
+
+a direct sum of matrix multiplication tensors, where $d_\lambda$ is the dimension of the Specht module,
+$m_\lambda$ that of the $GL_q$-module, and the control leg carries the $d_\lambda\times d_\lambda$ matrices.
+A matrix multiplication tensor is a product of three wires, so
+$F(T_n)=\sum_\lambda d_\lambda^{\,d(S,V)+d(S,K)}\,m_\lambda^{\,d(K,V)}$.
+There are polynomially many $\lambda$, each $m_\lambda$ is polynomial in $n$, and
+$\max_\lambda d_\lambda=q^{\,n-O(\log n)}$ because $\sum_\lambda d_\lambda m_\lambda=q^n$. $\blacksquare$
+
+**What it says about the manuscript.**
+
+- *It applies to the manuscript's characteristic-zero price system.* At any three sites of the plane,
+  the price of $T_n$ is $(|S-K|+|S-V|)\,n\log q$ to leading order.
+- *The reflection formula is the reflection principle.* The manuscript states that sharing a label
+  between a point $k$ on one page and $V$ on the other costs the distance from $k$ to the mirror image of
+  $V$. That distance is the shortest path from $k$ to $V$ touching the line where the permutation is known.
+- *The two worked values agree.* Data and control at the origin, output at $V=(-1,1)$: detour $\sqrt2$.
+  Data already present at $V$, control on the horizontal axis: only the control has to travel, distance 1.
+
+**Characteristic $q$.** The manuscript needs the gain for a price system over $\mathbb F_q$, with $n\to\infty$.
+There the group algebra is not semisimple and the decomposition above does not exist; Vrana and Zuiddam
+make the same remark about their own method. Existing theorems still give the following.
+
+- *Upper bound, every characteristic.* A spectral point with weights $\theta$ is at most
+  $\prod_\kappa\operatorname{rank}_\kappa^{\theta_\kappa}$, and the three flattening ranks of $T_n$ are
+  $\sum_\lambda d_\lambda^2,\ q^n,\ q^n$ in every characteristic. **Exact** for the cases computed.
+- *Lower bound.* $T_n$ restricts to $\langle d,d,1\rangle$ for every simple constituent of dimension $d$ of
+  the tensor space. Alman, Li and Pratt prove that the edge support functionals are spectral points over
+  every field; at such a point the value is at least $d^{\,d(S,K)+d(S,V)}$. **From the literature.**
+- *Binary alphabet in characteristic 2.* The simple constituents have the dimensions of the multiplicities
+  of the $SL_2$ tilting modules, and the largest is $2^{\,n-o(n)}$. **Exact** for $n\le 14$ by direct
+  computation of the simple modules; the table continues with tilting multiplicities.
+
+| $n$ | $\log_2(\max\dim D)/n$, characteristic 2 | $\log_2(\max d_\lambda)/n$, characteristic 0 |
+| --- | --- | --- |
+| 16 | 0.681 | 0.739 |
+| 64 | 0.889 | 0.905 |
+| 256 | 0.964 | 0.969 |
+| 1024 | 0.989 | 0.990 |
+| 4096 | 0.997 | 0.997 |
+
+So for $q=2$ the detour formula holds in characteristic 2 at every edge spectral point, to leading order.
+`scripts/07_permutation_tensor.py` reproduces all of this.
+
+**What is not covered.** Labels shared over several sites, as in the manuscript's holding sets and
+control set. Alphabets $q\ge3$ in characteristic $q$. Price systems over $\mathbb F_q$ that are not on an
+edge; the only ones known are those whose existence the manuscripts assert.
+
+## How this sits in the 2026 literature
+
+| Work | What it provides | Relation to these notes |
+| --- | --- | --- |
+| Alman, Li, Pratt, *The edge of the asymptotic spectrum of tensors* | Edge support functionals are spectral points over every field; values via Harder–Narasimhan filtrations and via the best restrictable matrix multiplication | Used for the lower bound in characteristic 2. Their slopes are a theorem, not a reading of ours |
+| Vrana, Zuiddam, *The asymptotic spectrum of tensors is connected* | Interpolation between spectral points by symmetric-group types | Same representation theory; notes that the decomposition can fail in positive characteristic |
+| Zhou, *Asymptotic spectral geometry and the complexity of tensors* | Systematic geometry of prices, building on OpenAI's manuscripts | Attributes the value 8/3 on a tripod to OpenAI and to Vassilevska Williams |
+| Christandl, Vrana, Zuiddam, *Universal points in the asymptotic spectrum of tensors* | Quantum functionals over the complex numbers | Wire distance $\theta_i+\theta_j$: a star, the geometry of a tripod |
+| Bravyi, Fattal, Gottesman, *GHZ extraction yield for multipartite stabilizer states* | Tripartite stabilizer states split into pairs and GHZ states | The linear, three-site case of the cut formula below |
+
+None of the first three works mentions the Riemann hypothesis; they predate the manuscript of 12 December.
+
+# Secondary notes: the introductory sketch in lattice language
+
+The rest of this file rewrites the *introduction* of the manuscript with maps between lattices, their
+torsion and slopes. It is exact at the level of the examples, and it stops where the real difficulty
+starts: multiplicity $m$ at the counted primes without losing injectivity.
 
 ## Background in four sentences
 
@@ -204,6 +293,10 @@ $$\sum_i a_i-\pi(a)\ \le\ D\ \le\ \min_{\delta\ge 0}\Big(\sum_i\sqrt{a_i^2+\delt
 So across three pages the price is strictly below the naive count of cuts, and both bounds involve
 the same quantity: the three arms combined like resistors in parallel.
 
+On a tripod itself the lower value is attained: Zhou attributes the value 8/3 for unit arms to the
+OpenAI manuscripts and to a matching bound of Vassilevska Williams. The bracket above concerns the book
+model, which those works do not treat.
+
 **Where torsion appears.** The lower bound has the closed form
 
 $$\sum_i a_i-\pi(a)=\frac{(a_1+a_2)(a_1+a_3)(a_2+a_3)}{a_1a_2+a_1a_3+a_2a_3},$$
@@ -217,6 +310,10 @@ in the book model): `scripts/06_three_pages.py`.
 
 | Claim | Kind | How it was checked |
 | --- | --- | --- |
+| Detour formula for the permutation tensor, characteristic 0 | proposition with a short proof | Schur–Weyl bookkeeping; flattening ranks for $q=2$, $n\le5$ and $q=3$, $n\le4$ |
+| Flattening ranks do not depend on the characteristic | exact for the cases computed | the same cases over $\mathbb F_q$ |
+| Largest simple constituent in characteristic 2 is $2^{n-o(n)}$ | exact for $n\le14$, tilting count beyond | simple modules computed directly, then compared with tilting multiplicities |
+| Edge support functionals are spectral points over every field | from the literature | not re-verified here |
 | volume = torsion × height | classical identity | 400 random integer matrices |
 | Vandermonde rewrite, three steps | rewrite of the sketch | 400 random point sets; $p=2,3,5,7$ |
 | Invariant factors at $q$; digit power; fixed residues | rewrite of the sketch | $q=3,5,7$ and several $m$ |
@@ -230,6 +327,10 @@ in the book model): `scripts/06_three_pages.py`.
 
 ## Open questions
 
+0. **The detour beyond the simplest case.** With labels shared over sets of sites, does the same argument
+   give the shortest path through the control locus, that is, the manuscript's reflected width? And for
+   alphabets $q\ge3$ in characteristic $q$, is the largest simple constituent of the tensor space still
+   $q^{n-o(n)}$?
 1. **A degree for tensors.** Slopes are defined for lattices. Is there an "Arakelov degree" for tensors
    whose slope inequality is the manuscript's adelic comparison, with a height term making it an identity?
 2. **Positivity instead of construction.** In the slope method a positivity theorem replaces the
@@ -245,7 +346,8 @@ in the book model): `scripts/06_three_pages.py`.
 The introduction, the outline, the statements and some proofs of the ERH manuscript (LaTeX source);
 the introduction and the curvature chapter of the manuscript on Euclidean tensor geometry; parts of
 the manuscripts on arithmetic tensor geometry and on the matrix multiplication exponent.
-The Lean formalization was not read. The earlier announcement by Alpöge is not discussed.
+The papers of Alman–Li–Pratt, Vrana–Zuiddam and Zhou were read in part: introductions, main statements
+and keyword searches. The Lean formalization was not read. The earlier announcement by Alpöge is not discussed.
 
 ## Reproducing the checks
 
@@ -267,6 +369,11 @@ Each script prints `PASS` lines and exits with an error if a check fails.
 - OpenAI, [*The matrix multiplication exponent is nine fourths*](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf).
 - OpenAI, [release history of the collection](https://github.com/openai/math/blob/main/history.md).
 - A. Sutherland, [*The extended Riemann hypothesis: verification status*](https://math.mit.edu/~drew/erh).
+- J. Alman, B. Li, K. Pratt, [*The edge of the asymptotic spectrum of tensors*](https://arxiv.org/abs/2604.01386).
+- P. Vrana, J. Zuiddam, [*The asymptotic spectrum of tensors is connected*](https://arxiv.org/abs/2611.34664).
+- H. Zhou, [*Asymptotic spectral geometry and the complexity of tensors*](https://arxiv.org/abs/2611.38525).
+- M. Christandl, P. Vrana, J. Zuiddam, [*Universal points in the asymptotic spectrum of tensors*](https://arxiv.org/abs/1709.07851).
+- S. Bravyi, D. Fattal, D. Gottesman, [*GHZ extraction yield for multipartite stabilizer states*](https://arxiv.org/abs/quant-ph/0504208).
 - I. Cascudo, R. Cramer, C. Xing, [*Torsion limits and Riemann–Roch systems for function fields and applications*](https://arxiv.org/abs/1207.2936)
   (arithmetic secret sharing; only the abstract was consulted).
 - The slope method of J.-B. Bost and the trellis theory of G. D. Forney and M. D. Trott are cited from memory.
