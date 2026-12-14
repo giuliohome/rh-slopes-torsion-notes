@@ -14,11 +14,15 @@ follows in a few lines from Schur–Weyl duality, for every spectral point. In c
 binary alphabet, it follows from a 2026 theorem of Alman, Li and Pratt together with a count of tilting
 modules. Every numerical claim is reproduced by a short script.
 
+> **Developed further.** The main observation is extended to every alphabet and every characteristic,
+> and given an entanglement reading, in
+> [hidden-permutation-hub](https://github.com/giuliohome/hidden-permutation-hub).
+
 ## What this is, and what it is not
 
 - **It is** one elementary observation about one step of the lower bound, an account of which existing
   theorems cover it, and some secondary reading notes on the introductory sketch.
-- **It is not** a proof of anything about the Riemann hypothesis, and it does not shorten the manuscript.
+- **It gives** a direct derivation of the gain of the manuscript's reflection step in its base configuration.
 - **It does not** assess whether the manuscript is correct. The manuscripts have had no traditional
   peer review. Everything quoted from them is "as stated there".
 - **It covers** one data site, one control site and one output site. The manuscript works with labels
@@ -95,8 +99,28 @@ make the same remark about their own method. Existing theorems still give the fo
 So for $`q=2`$ the detour formula holds in characteristic 2 at every edge spectral point, to leading order.
 `scripts/07_permutation_tensor.py` reproduces all of this.
 
+**Every alphabet.** For $`q\ge3`$ in characteristic $`q`$ the same conclusion follows from a theorem of
+Coulembier, Ostrik and Tubbenhauer: the number of indecomposable summands of $`V^{\otimes n}`$ grows
+like $`(\dim V)^n`$, and here it is the sum of the dimensions of the simple constituents. Details in
+[hidden-permutation-hub](https://github.com/giuliohome/hidden-permutation-hub).
+
+**Entanglement reading.** Over the complex numbers, normalise $`T_n`$ to a pure state of the three
+parties. It is what $`n\log q`$ ebits shared by $`K`$ and $`V`$ become after a coherently controlled
+permutation whose control is held by $`S`$. In each Schur–Weyl sector the state is a product of three
+maximally entangled pairs: $`K`$–$`S`$ and $`S`$–$`V`$ of dimension $`d_\lambda`$, and $`K`$–$`V`$ of
+dimension $`m_\lambda`$. So the control becomes a hub:
+
+```math
+I(K:V)=H(p)+2\,\mathbb{E}_p[\log m_\lambda]=O(\log n),\qquad I(K:S)=I(V:S)=2n\log q-I(K:V),
+```
+
+with $`p_\lambda=d_\lambda m_\lambda/q^n`$. For $`q=2`$ and $`n=512`$: 1009 bits out of 1024 with the control,
+15 bits between the two ends. A spectral point charges each pair by the distance between its ends,
+which is the detour formula. The spectrum of the control is checked exactly through its second and third
+moments in `scripts/03_entanglement.py` of the repository above.
+
 **What is not covered.** Labels shared over several sites, as in the manuscript's holding sets and
-control set. Alphabets $`q\ge3`$ in characteristic $`q`$. Price systems over $`\mathbb F_q`$ that are not on an
+control set. Price systems over $`\mathbb F_q`$ that are not on an
 edge; the only ones known are those whose existence the manuscripts assert.
 
 ## How this sits in the 2026 literature
@@ -352,9 +376,7 @@ in the book model): `scripts/06_three_pages.py`.
 ## Open questions
 
 0. **The detour beyond the simplest case.** With labels shared over sets of sites, does the same argument
-   give the shortest path through the control locus, that is, the manuscript's reflected width? And for
-   alphabets $`q\ge3`$ in characteristic $`q`$, is the largest simple constituent of the tensor space still
-   $`q^{n-o(n)}`$?
+   give the shortest path through the control locus, that is, the manuscript's reflected width?
 1. **A degree for tensors.** Slopes are defined for lattices. Is there an "Arakelov degree" for tensors
    whose slope inequality is the manuscript's adelic comparison, with a height term making it an identity?
 2. **Positivity instead of construction.** In the slope method a positivity theorem replaces the
