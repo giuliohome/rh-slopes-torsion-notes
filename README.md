@@ -75,7 +75,7 @@ There the group algebra is not semisimple and the decomposition above does not e
 make the same remark about their own method. Existing theorems still give the following.
 
 - *Upper bound, every characteristic.* A spectral point with weights $`\theta`$ is at most
-  $`\prod_\kappa\operatorname{rank}_\kappa^{\theta_\kappa}`$, and the three flattening ranks of $`T_n`$ are
+  $`\prod_\kappa\mathrm{rank}_\kappa^{\theta_\kappa}`$, and the three flattening ranks of $`T_n`$ are
   $`\sum_\lambda d_\lambda^2,\ q^n,\ q^n`$ in every characteristic. **Exact** for the cases computed.
 - *Lower bound.* $`T_n`$ restricts to $`\langle d,d,1\rangle`$ for every simple constituent of dimension $`d`$ of
   the tensor space. Alman, Li and Pratt prove that the edge support functionals are spectral points over
@@ -145,15 +145,15 @@ whether the formal statements say what the papers claim is a separate question.
 For an injective integer matrix $`\varphi:\mathbb Z^r\to\mathbb Z^n`$,
 
 ```math
-\operatorname{vol}(\varphi)=\operatorname{tors}(\varphi)\cdot\operatorname{ht}(\varphi),
+\mathrm{vol}(\varphi)=\mathrm{tors}(\varphi)\cdot\mathrm{ht}(\varphi),
 ```
 
-where $`\operatorname{vol}^2=\det(\varphi^{\mathsf T}\varphi)`$, $`\operatorname{tors}`$ is the order of the torsion of the
-cokernel, and $`\operatorname{ht}\ge 1`$ is the covolume of the saturated image. Taking logarithms and splitting the
+where $`\mathrm{vol}^2=\det(\varphi^{T}\varphi)`$, $`\mathrm{tors}`$ is the order of the torsion of the
+cokernel, and $`\mathrm{ht}\ge 1`$ is the covolume of the saturated image. Taking logarithms and splitting the
 torsion by primes,
 
 ```math
-\log\operatorname{vol}(\varphi)=\sum_p t_p\log p+\log\operatorname{ht}(\varphi).
+\log\mathrm{vol}(\varphi)=\sum_p t_p\log p+\log\mathrm{ht}(\varphi).
 ```
 
 This is classical (Cauchy–Binet, Smith normal form) and is the lattice form of the slope inequalities
@@ -172,7 +172,7 @@ Take $`M+1`$ distinct integers in $`[0,H]`$ and put $`d=\binom{M+1}{2}`$.
    $`b_j=t^{\,j\bmod p}\,(t^p-t)^{\lfloor j/p\rfloor}`$, whose values are divisible by $`p^{\lfloor j/p\rfloor}`$.
    Hence $`t_p\ge\sum_{j\le M}\lfloor j/p\rfloor`$.
 2. **Infinite place (filtration by points).** Polynomials vanishing at the first $`i`$ points give
-   rank-one pieces of size at most $`H^i`$. Hence $`\log\operatorname{vol}\le d\log H`$.
+   rank-one pieces of size at most $`H^i`$. Hence $`\log\mathrm{vol}\le d\log H`$.
 3. **Conclusion.**
 
 ```math
@@ -181,7 +181,7 @@ Take $`M+1`$ distinct integers in $`[0,H]`$ and put $`d=\binom{M+1}{2}`$.
 
 On the points $`0,1,\dots,M`$, after dividing by $`d`$, this is the Mertens-type bound of the introduction.
 
-| $`M`$ | prime side | $`\log\operatorname{vol}/d`$ | $`\log M`$ |
+| $`M`$ | prime side | $`\log\mathrm{vol}/d`$ | $`\log M`$ |
 | --- | --- | --- | --- |
 | 20 | 1.41 | 1.71 | 3.00 |
 | 100 | 2.64 | 3.16 | 4.61 |
@@ -225,21 +225,21 @@ it *creates* torsion, at $`q`$ it *leaves it in place*. **Exact**: `scripts/03_r
 
 Combine three lines.
 
-1. **Identity.** $`\log\operatorname{vol}=T_{\text{counted}}+t_q\log q+T_{\text{other}}+\log\operatorname{ht}`$, all terms nonnegative.
-2. **Cap.** Values have $`m+A`$ digits in base $`q`$, so $`\log\operatorname{vol}\le d\,(m+A)\log q`$.
+1. **Identity.** $`\log\mathrm{vol}=T_{\text{counted}}+t_q\log q+T_{\text{other}}+\log\mathrm{ht}`$, all terms nonnegative.
+2. **Cap.** Values have $`m+A`$ digits in base $`q`$, so $`\log\mathrm{vol}\le d\,(m+A)\log q`$.
 3. **Floor.** With multiplicity $`m`$ and a prime excess $`\varepsilon`$, $`T_{\text{counted}}\ge d\,m(\log q+\varepsilon)`$.
 
 The main terms $`m\log q`$ cancel:
 
 ```math
-m\,\varepsilon+\frac{t_q\log q+T_{\text{other}}+\log\operatorname{ht}}{d}\ \le\ A\log q .
+m\,\varepsilon+\frac{t_q\log q+T_{\text{other}}+\log\mathrm{ht}}{d}\ \le\ A\log q .
 ```
 
 This is the inequality $`\varepsilon\le A\log q/m`$ of the sketch, with the three discarded terms on the left.
 In the manuscript $`m\varepsilon=m^{\xi}`$ and $`A=\lfloor\sqrt{\log m}\rfloor`$, so for large $`m`$ no injective map
 can satisfy the three lines. The proof then consists in exhibiting one: this is its lower-bound half.
 
-| $`q,m,A`$ | $`\log\operatorname{vol}/d`$ | share at $`q`$ | other primes | cap |
+| $`q,m,A`$ | $`\log\mathrm{vol}/d`$ | share at $`q`$ | other primes | cap |
 | --- | --- | --- | --- | --- |
 | 3, 2, 1 | 1.934 | 0.423 | 1.512 | 3.296 |
 | 5, 2, 1 | 3.370 | 0.363 | 3.007 | 4.828 |
